@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentinel AI - Analytics</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 text-white p-4">
+
+    <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-10">
+            <h1 class="text-3xl font-bold text-blue-500">Sentinel AI Dashboard</h1>
+            <p class="text-slate-400">Employee Burnout & Stress Analytics</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 shadow-xl">
+                <h2 class="text-xl font-semibold mb-4">Add Staff Details</h2>
+                <div class="space-y-4">
+                    <input type="text" id="name" placeholder="Staff Name" class="w-full p-3 rounded-lg bg-slate-700 border-none outline-none focus:ring-2 focus:ring-blue-500">
+                    <input type="number" id="hours" placeholder="Total Work Hours" class="w-full p-3 rounded-lg bg-slate-700 border-none outline-none focus:ring-2 focus:ring-blue-500">
+                    <input type="number" id="tasks" placeholder="Pending Tasks" class="w-full p-3 rounded-lg bg-slate-700 border-none outline-none focus:ring-2 focus:ring-blue-500">
+                    <button onclick="calculateStress()" class="w-full bg-blue-600 hover:bg-blue-700 py-3 rounded-lg font-bold transition">Analyze Stress</button>
+                </div>
+            </div>
+
+            <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 shadow-xl">
+                <h2 class="text-xl font-semibold mb-4 text-slate-300">Stress Reports</h2>
+                <div id="result-list" class="space-y-3 text-center text-slate-500">
+                    <p class="py-10">No data analyzed yet.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function calculateStress() {
+            const name = document.getElementById('name').value;
+            const hours = parseInt(document.getElementById('hours').value);
+            const tasks = parseInt(document.getElementById('tasks').value);
+
+            if(!name || isNaN(hours) || isNaN(tasks)) {
+                alert("Please enter all details");
+                return;
+            }
+
+            // Simple Stress Logic
+            const score = (hours * 10) + (tasks * 5);
+            let status, colorClass;
+
+            if(score > 80) { status = "CRITICAL"; colorClass = "bg-red-500/20 text-red-400 border-red-500"; }
+            else if(score > 50) { status = "MEDIUM"; colorClass = "bg-yellow-500/20 text-yellow-400 border-yellow-500"; }
+            else { status = "HEALTHY"; colorClass = "bg-green-500/20 text-green-400 border-green-500"; }
+
+            const list = document.getElementById('result-list');
+            if(list.innerText.includes("No data")) list.innerHTML = '';
+
+            const card = document.createElement('div');
+            card.className = `p-4 rounded-xl border flex justify-between items-center ${colorClass}`;
+            card.innerHTML = `
+                <div class="text-left">
+                    <p class="font-bold text-lg text-white">${name}</p>
+                    <p class="text-xs">Workload Score: ${score}</p>
+                </div>
+                <div class="font-black text-sm">${status}</div>
+            `;
+            list.prepend(card);
+
+            // Inputs-a clear panna
+            document.getElementById('name').value = '';
+            document.getElementById('hours').value = '';
+            document.getElementById('tasks').value = '';
+        }
+    </script>
+</body>
+</html>
